@@ -74,7 +74,7 @@ exam-reading-handout/
 
 本 Skill 不做对话式刷题陪练，也不默认开发网页、数据库或提醒系统；学习方法全部转成可写入 Markdown/TeX 并编译为 PDF 的文本模块。
 
-- `references/learning-science.md` 整理附录 D 七条讲解依据，以及检索练习、间隔练习、生成效应、自我解释、交错练习、样例学习、认知负荷和反馈纠错的证据边界。
+- `references/learning-science.md` 集中整理附录 D 七条讲解依据、附录 E.3 六步解释顺序、附录 E 十条制作原理，以及检索练习、间隔练习、生成效应、自我解释、交错练习、样例学习、认知负荷和反馈纠错的证据边界。
 - `references/static-output-patterns.md` 提供挖空默写、样例淡出、交错题组、静态错题卡、间隔复习表和答案分离版结构。
 - `references/repair-prompt-library.md` 提供附录 E.3 六步解释顺序、附录 E 十条制作原理、圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
 
@@ -120,6 +120,7 @@ python scripts/split_reading_paragraphs.py ch1.tex
 
 ## 版本
 
+- v0.4.1：把附录 E.3 六步解释顺序和附录 E 十条制作原理集中补入 `learning-science.md`，与附录 D 放在同一参考文件。
 - v0.4.0：新增 A—N 分步生成流程图、G1—G12 统一门禁和考点覆盖矩阵模板，解决提示词增多后无法保证逐项落地的问题。
 - v0.3.3：显式补入附录 D 七条讲解方法依据。
 - v0.3.2：显式补入附录 E.3 概念解释六步顺序和附录 E 十条制作原理清单。

@@ -85,7 +85,7 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 
 - `references/latex-patterns.md`：理工科 XeLaTeX 阅读框、成分表、题眼、原题、讲题、定位答案和排版参数模板。
 - `references/humanities-mode.md`：文科名词解释、简答、论述、辨析、材料分析和案例分析的采分点/样卷结构。
-- `references/learning-science.md`：附录 D 七条讲解依据，以及检索、间隔、生成效应、自我解释、交错练习、样例学习和认知负荷的证据边界。
+- `references/learning-science.md`：附录 D 七条讲解依据、附录 E.3 六步解释顺序、附录 E 十条制作原理，以及检索、间隔、生成效应、自我解释、交错练习、样例学习和认知负荷的证据边界。
 - `references/static-output-patterns.md`：把学习方法转成挖空、样例淡出、混合题、错题卡、间隔表和答案分离版等静态 PDF 模块。
 - `references/repair-prompt-library.md`：附录 E.3 六步解释顺序、附录 E 十条制作原理、圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
 - `references/generation-pipeline.md`：A—N 分步流程图、G1—G12 统一门禁、单考点生成卡和每章覆盖矩阵。
