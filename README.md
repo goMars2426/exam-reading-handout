@@ -23,8 +23,10 @@ exam-reading-handout/
 ├── SKILL.md
 ├── assets/
 │   ├── chapter_block.template.tex
+│   ├── coverage_matrix.template.md
 │   └── humanities_block.template.md
 ├── references/
+│   ├── generation-pipeline.md
 │   ├── humanities-mode.md
 │   ├── latex-patterns.md
 │   ├── learning-science.md
@@ -56,13 +58,25 @@ exam-reading-handout/
 
 每道主观题配套“审题提示、材料/前文定位、采分点、答题模板、标准作答样卷、易错提醒”。可直接从 `assets/humanities_block.template.md` 开始。
 
+## 分步流水线与覆盖矩阵
+
+为避免提示词文件增多后遗漏要求，批量生成和整章改造统一走 `references/generation-pipeline.md`：
+
+```text
+来源盘点 → 学科/题型判断 → 前置词与双锚白话 → 结构化可视化
+→ 完整样例/题目解析 → 静态提取练习 → 口径与类比边界
+→ 排版编译 → 审计目检 → 覆盖矩阵与修订记录
+```
+
+流水线把附录 D、附录 E 和静态输出要求合并为 G1—G12 门禁。每章输出覆盖矩阵，标明每个考点的方法落地位置；不适用项必须写原因，教材冲突和 OCR 不确定项进入存疑清单。模板见 `assets/coverage_matrix.template.md`。
+
 ## 教学方法与静态输出
 
 本 Skill 不做对话式刷题陪练，也不默认开发网页、数据库或提醒系统；学习方法全部转成可写入 Markdown/TeX 并编译为 PDF 的文本模块。
 
-- `references/learning-science.md` 整理检索练习、间隔练习、生成效应、自我解释、交错练习、样例学习、认知负荷和反馈纠错的证据边界。
+- `references/learning-science.md` 整理附录 D 七条讲解依据，以及检索练习、间隔练习、生成效应、自我解释、交错练习、样例学习、认知负荷和反馈纠错的证据边界。
 - `references/static-output-patterns.md` 提供挖空默写、样例淡出、交错题组、静态错题卡、间隔复习表和答案分离版结构。
-- `references/repair-prompt-library.md` 提供圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
+- `references/repair-prompt-library.md` 提供附录 E.3 六步解释顺序、附录 E 十条制作原理、圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
 
 费曼技巧只作为“白话讲清—补缺口—例子—标准表述—纸面提取”的内容组织参考；它不是费曼本人提出且被单一实验完全验证的固定流程。
 
@@ -106,6 +120,9 @@ python scripts/split_reading_paragraphs.py ch1.tex
 
 ## 版本
 
+- v0.4.0：新增 A—N 分步生成流程图、G1—G12 统一门禁和考点覆盖矩阵模板，解决提示词增多后无法保证逐项落地的问题。
+- v0.3.3：显式补入附录 D 七条讲解方法依据。
+- v0.3.2：显式补入附录 E.3 概念解释六步顺序和附录 E 十条制作原理清单。
 - v0.3.1：明确只做静态文本/PDF 输出，新增挖空默写、样例淡出、错题卡和间隔表等静态学习模块。
 - v0.3.0：新增学习科学证据说明、增量补讲/费曼式讲稿提示词库和 Python 脚本边界。
 - v0.2.0：新增文科主观题模式、Markdown 考点模板和可配置必备要素检查。

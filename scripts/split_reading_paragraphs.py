@@ -54,8 +54,8 @@ def split_plain_paragraph(paragraph: str) -> str:
     if not stripped or "\n\n" in paragraph:
         return paragraph
 
-    # 手动换行所在行不拆，避免 \\\\ 后出现空行导致 no line here to end。
-    if r"\\\\" in stripped:
+    # 手动换行所在行不拆，避免 \\ 后出现空行导致 no line here to end。
+    if r"\\" in stripped:
         return paragraph
 
     depth = 0

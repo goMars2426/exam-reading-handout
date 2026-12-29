@@ -30,6 +30,8 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 
 ## 工作流
 
+批量生成、整章改造或用户要求“保证方法都用上”时，必须先按 `references/generation-pipeline.md` 的 A—N 阶段和 G1—G12 门禁执行，并在自检报告中输出考点覆盖矩阵；局部圈词修订至少走完与该卡点相关的门禁。不得只依赖提示词数量或模型记忆保证覆盖。
+
 1. **先盘点来源，再改内容。**
    - 定位结构化题库、原题块、OCR 文本、图片、旧讲义、答案汇总、错题和修订记录。
    - 记录来源路径、原题号、gid、来源文件、匹配度、哈希或提交号；不得把 AI 仿真冒充原题。
@@ -83,12 +85,14 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 
 - `references/latex-patterns.md`：理工科 XeLaTeX 阅读框、成分表、题眼、原题、讲题、定位答案和排版参数模板。
 - `references/humanities-mode.md`：文科名词解释、简答、论述、辨析、材料分析和案例分析的采分点/样卷结构。
-- `references/learning-science.md`：检索、间隔、生成效应、自我解释、交错练习、样例学习和认知负荷的证据边界。
+- `references/learning-science.md`：附录 D 七条讲解依据，以及检索、间隔、生成效应、自我解释、交错练习、样例学习和认知负荷的证据边界。
 - `references/static-output-patterns.md`：把学习方法转成挖空、样例淡出、混合题、错题卡、间隔表和答案分离版等静态 PDF 模块。
-- `references/repair-prompt-library.md`：圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
+- `references/repair-prompt-library.md`：附录 E.3 六步解释顺序、附录 E 十条制作原理、圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
+- `references/generation-pipeline.md`：A—N 分步流程图、G1—G12 统一门禁、单考点生成卡和每章覆盖矩阵。
 - `references/source-handoff.md`：来源盘点、分数口径、版本记录和 GitHub 发布前检查。
 - `assets/chapter_block.template.tex`：理工科单个考点的 TeX 骨架。
 - `assets/humanities_block.template.md`：文科单个考点的 Markdown 骨架。
+- `assets/coverage_matrix.template.md`：每章方法覆盖矩阵、存疑清单和静态练习清单模板。
 - `scripts/audit_reading_handout.py`：通用结构审计；可直接检查一个或多个 `chN.tex`。
 - `scripts/split_reading_paragraphs.py`：安全短段拆分辅助；处理后仍需人工抽查和编译。
 
@@ -121,5 +125,5 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 - 原题可溯源，仿真有独立 AI 标签，答案有前文定位和错因。
 - 挖空、自测、错题或间隔复习等练习模块均为可打印静态内容，并附参考答案/定位；没有把对话交互当作完成条件。
 - 审计脚本 0 错误；XeLaTeX 两遍通过；关键页面已目检。
-- 修订记录、自检报告和可编辑源码已更新。
+- 修订记录、自检报告、覆盖矩阵和可编辑源码已更新；不适用的门禁已写原因，存疑项已单列。
 - 若发布 GitHub，仓库可见性、仓库名、排除文件和是否包含真实题库已经用户确认。

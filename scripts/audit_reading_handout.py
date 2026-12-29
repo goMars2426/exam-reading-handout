@@ -156,7 +156,11 @@ def audit_file(
     min_answer_chars: int,
     keyword_table: dict,
     english_warnings: bool = False,
+    required_elements: list[str] | None = None,
 ) -> list[BlockResult]:
+    if required_elements is None:
+        required_elements = REQUIRED_ELEMENTS
+
     text = path.read_text(encoding="utf-8")
     blocks = split_kd_blocks(text)
     if not blocks:
@@ -167,7 +171,9 @@ def audit_file(
         result = BlockResult(index=index, title=title, ref=ref)
         result.passages = len(re.findall(r"\\begin\{readpassage\}", body))
         result.keypoints = len(re.findall(r"\\keypoint\s*\{", body))
-        result.loclabels = len(re.findall(r"\\loclabel", body))
+        result.loclabels = len(
+            re.findall(r"\\loclabel|前文定位|材料定位|教材定位", body)
+        )
         result.solves = len(re.findall(r"\\begin\{readsolve\}", body))
         result.orig = len(re.findall(r"\\input\{parts/orig/(o\d+)\}", body))
         result.sim = count_sim_questions(body)
@@ -180,9 +186,9 @@ def audit_file(
         if result.keypoints == 0:
             result.errors.append("缺少 keypoint 必背题眼")
 
-        missing_elements = [e for e in REQUIRED_ELEMENTS if e not in body]
+        missing_elements = [e for e in required_elements if e not in body]
         if missing_elements:
-            result.errors.append(f"句子成分关键词缺失：{missing_elements}")
+            result.errors.append(f"必备知识要素缺失：{missing_elements}")
 
         if result.loclabels < result.sim:
             result.errors.append(
@@ -272,6 +278,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("chapters", nargs="+", type=Path, help="章节 TeX 文件")
     parser.add_argument("--min-answer-chars", type=int, default=55)
+    parser.add_argument(
+        "--required-elements",
+        type=str,
+        default=",".join(REQUIRED_ELEMENTS),
+        help="逗号分隔的必备要素关键词；传空字符串可关闭成分检查",
+    )
     parser.add_argument("--expected-keywords", type=str, help="学科关键词 JSON")
     parser.add_argument(
         "--english-warnings",
@@ -280,6 +292,10 @@ def main() -> int:
     )
     parser.add_argument("--report", type=Path, help="把 Markdown 报告写入该路径")
     args = parser.parse_args()
+
+    required_elements = [
+        item.strip() for item in args.required_elements.split(",") if item.strip()
+    ]
 
     try:
         keyword_table = load_keywords(args.expected_keywords)
@@ -300,6 +316,7 @@ def main() -> int:
             args.min_answer_chars,
             keyword_table,
             english_warnings=args.english_warnings,
+            required_elements=required_elements,
         )
         errors = sum(len(r.errors) for r in results)
         warnings = sum(len(r.warnings) for r in results)
