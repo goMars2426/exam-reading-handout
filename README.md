@@ -1,13 +1,15 @@
 # exam-reading-handout
 
-一个面向零基础/文科型考生的应试复习讲义制作 Skill。它把题库原题、OCR 文本、AI 仿真、旧讲义和错题记录整理成“答案能在题前白话文中定位”的 XeLaTeX 中文复习资料。
+一个面向零基础考生的应试复习讲义制作 Skill，同时支持理工科题库和文科主观题。它把题库原题、OCR 文本、AI 仿真、旧讲义和错题记录整理成“答案能在题前白话文中定位”的复习资料，可输出 Markdown 或 XeLaTeX PDF。
 
 ## 适用场景
 
 当你需要：
 
 - 把选择题、判断题、填空题、简答题或编程题改成阅读理解式解析；
-- 为每个首次出现的英文类名、方法名、参数名补中文同位语；
+- 为文科名词解释、简答、论述、辨析、材料分析和案例分析整理采分点、答题模板与标准样卷；
+- 直接生成挖空默写、静态自测、答案速查、错题卡、间隔复习表和迁移题，而不是要求用户在聊天中交互答题；
+- 为理工科首次出现的英文类名、方法名、参数名补中文同位语；
 - 按考点因果链重排题目，同时保留原题号、来源和匹配度；
 - 给 AI 仿真题添加独立的“AI 仿真贴合度”标签；
 - 生成题前白话文、句子成分表、必背题眼、前文定位和逐项错因；
@@ -20,9 +22,14 @@
 exam-reading-handout/
 ├── SKILL.md
 ├── assets/
-│   └── chapter_block.template.tex
+│   ├── chapter_block.template.tex
+│   └── humanities_block.template.md
 ├── references/
+│   ├── humanities-mode.md
 │   ├── latex-patterns.md
+│   ├── learning-science.md
+│   ├── repair-prompt-library.md
+│   ├── static-output-patterns.md
 │   └── source-handoff.md
 └── scripts/
     ├── audit_reading_handout.py
@@ -39,9 +46,33 @@ exam-reading-handout/
 
 重启或重新加载技能后，当用户要求“按考点整理题库”“讲成能在题前找到答案”“每个英文名词都解释”“多分行”“生成 XeLaTeX 复习讲义”时即可触发。
 
+## 文科模式
+
+文科题目不硬套编程概念，而使用：
+
+```text
+背景 → 主体/对象 → 原因/目的 → 内容/过程 → 性质/特征 → 意义/局限
+```
+
+每道主观题配套“审题提示、材料/前文定位、采分点、答题模板、标准作答样卷、易错提醒”。可直接从 `assets/humanities_block.template.md` 开始。
+
+## 教学方法与静态输出
+
+本 Skill 不做对话式刷题陪练，也不默认开发网页、数据库或提醒系统；学习方法全部转成可写入 Markdown/TeX 并编译为 PDF 的文本模块。
+
+- `references/learning-science.md` 整理检索练习、间隔练习、生成效应、自我解释、交错练习、样例学习、认知负荷和反馈纠错的证据边界。
+- `references/static-output-patterns.md` 提供挖空默写、样例淡出、交错题组、静态错题卡、间隔复习表和答案分离版结构。
+- `references/repair-prompt-library.md` 提供圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
+
+费曼技巧只作为“白话讲清—补缺口—例子—标准表述—纸面提取”的内容组织参考；它不是费曼本人提出且被单一实验完全验证的固定流程。
+
+## 为什么不是全 Python 程序
+
+这个 Skill 的主体是可阅读、可修改的 Markdown 工作流；Python 只承担批量审计、格式转换、题库解析和构建等确定性工作。语义讲解、考点取舍和答案生成仍由 AI 按规则完成。除非确实出现重复批量处理、结构化数据处理或自动构建需求，否则不默认开发 Web 应用、数据库或 GUI。
+
 ## 审计脚本
 
-脚本要求章节使用 `\kd{题型}{考点}{来源}` 组织考点，并配合 `readpassage`、`grammarlist`、`keypoint`、`readsolve`、`loclabel`、`exlist`、`ans` 等 LaTeX 环境/命令。
+审计脚本面向使用 `\kd{题型}{考点}{来源}`、`readpassage`、`grammarlist`、`keypoint`、`readsolve`、`loclabel`、`exlist`、`ans` 等宏的 XeLaTeX 章节。文科 Markdown 模板目前以结构引导为主；若文科 XeLaTeX 自定义了不同宏，可通过 `--required-elements` 调整必备关键词，或传空字符串关闭固定成分检查。
 
 ```powershell
 python scripts/audit_reading_handout.py ch1.tex ch2.tex `
@@ -52,6 +83,7 @@ python scripts/audit_reading_handout.py ch1.tex ch2.tex `
 可选参数：
 
 - `--expected-keywords keywords.json`：按考点标题配置必须出现的学科关键词。
+- `--required-elements "背景,主体,意义"`：覆盖默认必备要素；传空字符串可关闭固定成分检查。
 - `--english-warnings`：输出英文术语可能缺少同位语的启发式建议；可能误报，不影响退出码。
 
 ## 短段拆分脚本
@@ -74,4 +106,7 @@ python scripts/split_reading_paragraphs.py ch1.tex
 
 ## 版本
 
+- v0.3.1：明确只做静态文本/PDF 输出，新增挖空默写、样例淡出、错题卡和间隔表等静态学习模块。
+- v0.3.0：新增学习科学证据说明、增量补讲/费曼式讲稿提示词库和 Python 脚本边界。
+- v0.2.0：新增文科主观题模式、Markdown 考点模板和可配置必备要素检查。
 - v0.1.0：从实际 XeLaTeX 应试讲义项目中提炼的首个通用版本。
