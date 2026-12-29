@@ -30,7 +30,7 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 
 ## 工作流
 
-批量生成、整章改造或用户要求“保证方法都用上”时，必须先按 `references/generation-pipeline.md` 的 A—N 阶段和 G1—G12 门禁执行，并在自检报告中输出考点覆盖矩阵；局部圈词修订至少走完与该卡点相关的门禁。不得只依赖提示词数量或模型记忆保证覆盖。
+批量生成、整章改造或用户要求“保证方法都用上”时，必须先按 `references/generation-pipeline.md` 的 A—N 阶段和 G1—G13 门禁执行，并在自检报告中输出考点覆盖矩阵；局部圈词修订至少走完与该卡点相关的门禁。涉及技术图时，额外按 `references/diagram-review-workflow.md` 做原图语义对比、标准核查、SVG/PDF 导出和渲染目检。不得只依赖提示词数量或模型记忆保证覆盖。
 
 1. **先盘点来源，再改内容。**
    - 定位结构化题库、原题块、OCR 文本、图片、旧讲义、答案汇总、错题和修订记录。
@@ -88,11 +88,13 @@ description: 把题库原题、OCR 截图、AI 仿真、课堂讲义和错题记
 - `references/learning-science.md`：附录 D 七条讲解依据、附录 E.3 六步解释顺序、附录 E 十条制作原理，以及检索、间隔、生成效应、自我解释、交错练习、样例学习和认知负荷的证据边界。
 - `references/static-output-patterns.md`：把学习方法转成挖空、样例淡出、混合题、错题卡、间隔表和答案分离版等静态 PDF 模块。
 - `references/repair-prompt-library.md`：附录 E.3 六步解释顺序、附录 E 十条制作原理、圈词补讲、长句拆解、分类纠错、文科主观题、费曼式讲稿和静态练习包提示词。
-- `references/generation-pipeline.md`：A—N 分步流程图、G1—G12 统一门禁、单考点生成卡和每章覆盖矩阵。
+- `references/generation-pipeline.md`：A—N 分步流程图、G1—G13 统一门禁、单考点生成卡和每章覆盖矩阵。
+- `references/diagram-review-workflow.md`：原图提取、差异对比、标准核查、SVG/TikZ、PDF 导出和 XeLaTeX 目检流程。
 - `references/source-handoff.md`：来源盘点、分数口径、版本记录和 GitHub 发布前检查。
 - `assets/chapter_block.template.tex`：理工科单个考点的 TeX 骨架。
 - `assets/humanities_block.template.md`：文科单个考点的 Markdown 骨架。
 - `assets/coverage_matrix.template.md`：每章方法覆盖矩阵、存疑清单和静态练习清单模板。
+- `assets/diagram_review_matrix.template.md`：图表语义清单、差异分级、标准来源和导出目检模板。
 - `scripts/audit_reading_handout.py`：通用结构审计；可直接检查一个或多个 `chN.tex`。
 - `scripts/split_reading_paragraphs.py`：安全短段拆分辅助；处理后仍需人工抽查和编译。
 

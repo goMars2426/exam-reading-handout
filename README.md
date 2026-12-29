@@ -24,8 +24,10 @@ exam-reading-handout/
 ├── assets/
 │   ├── chapter_block.template.tex
 │   ├── coverage_matrix.template.md
+│   ├── diagram_review_matrix.template.md
 │   └── humanities_block.template.md
 ├── references/
+│   ├── diagram-review-workflow.md
 │   ├── generation-pipeline.md
 │   ├── humanities-mode.md
 │   ├── latex-patterns.md
@@ -68,7 +70,11 @@ exam-reading-handout/
 → 排版编译 → 审计目检 → 覆盖矩阵与修订记录
 ```
 
-流水线把附录 D、附录 E 和静态输出要求合并为 G1—G12 门禁。每章输出覆盖矩阵，标明每个考点的方法落地位置；不适用项必须写原因，教材冲突和 OCR 不确定项进入存疑清单。模板见 `assets/coverage_matrix.template.md`。
+流水线把附录 D、附录 E、静态输出和图表核对要求合并为 G1—G13 门禁。每章输出覆盖矩阵，标明每个考点的方法落地位置；不适用项必须写原因，教材冲突和 OCR 不确定项进入存疑清单。模板见 `assets/coverage_matrix.template.md`。
+
+## 图表生成与核对
+
+技术图不直接交给文生图模型出成品，而按“原材料语义清单 → 结构稿 → 原图差异表 → 标准/教材口径核查 → 可编辑 SVG/TikZ → PDF 导出 → XeLaTeX 编译目检”执行。流程图可核查 ISO 5807，UML 图核查 OMG UML 2.5.1，业务流程图核查 BPMN 2.0.2/ISO IEC 19510；教材和真题的简化记法优先用于应试答案。详见 `references/diagram-review-workflow.md` 和 `assets/diagram_review_matrix.template.md`。
 
 ## 教学方法与静态输出
 
@@ -120,6 +126,7 @@ python scripts/split_reading_paragraphs.py ch1.tex
 
 ## 版本
 
+- v0.4.2：新增图表生成核对 SOP、图表差异/标准核查模板和 G13 图表门禁，要求交付可编辑 SVG/TikZ、PDF 导出和 XeLaTeX 目检结果。
 - v0.4.1：把附录 E.3 六步解释顺序和附录 E 十条制作原理集中补入 `learning-science.md`，与附录 D 放在同一参考文件。
 - v0.4.0：新增 A—N 分步生成流程图、G1—G12 统一门禁和考点覆盖矩阵模板，解决提示词增多后无法保证逐项落地的问题。
 - v0.3.3：显式补入附录 D 七条讲解方法依据。
